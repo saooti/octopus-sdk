@@ -98,6 +98,8 @@ export const routes: Array<RouteRecordSingleView|RouteRecordSingleViewWithChildr
             emissionId: parseInt(route.params.emissionId.toString(), 10),
         }),
         meta:{
+            // The page sets generalStore.contentToDisplay once its content is fetched
+            displaysContent: true,
             title: "",
             noScroll:true
         }
@@ -110,6 +112,8 @@ export const routes: Array<RouteRecordSingleView|RouteRecordSingleViewWithChildr
             podcastId: parseInt(route.params.podcastId.toString(), 10)
         }),
         meta:{
+            // The page sets generalStore.contentToDisplay once its content is fetched
+            displaysContent: true,
             title: ""
         }
     },
@@ -183,6 +187,8 @@ export const routes: Array<RouteRecordSingleView|RouteRecordSingleViewWithChildr
             canalId: parseInt(route.params.canalId.toString(), 10),
         }),
         meta:{
+            // The page sets generalStore.contentToDisplay once its content is fetched
+            displaysContent: true,
             title: ""
         }
     },
@@ -207,6 +213,8 @@ export const routes: Array<RouteRecordSingleView|RouteRecordSingleViewWithChildr
             playlistId: parseInt(route.params.playlistId.toString(), 10),
         }),
         meta:{
+            // The page sets generalStore.contentToDisplay once its content is fetched
+            displaysContent: true,
             title: "",
             noScroll:true
         }

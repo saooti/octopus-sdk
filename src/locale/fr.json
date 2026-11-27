@@ -168,8 +168,6 @@
   "Display previous": "Voir les épisodes précédents",
   "Play": "Jouer",
   "Pause": "Pause",
-  "Show description": "Voir la description",
-  "Hide description": "Cacher la description",
   "open left Menu": "Ouvrir/Fermer le menu",
   "Participant": "Intervenant",
   "Number of player podcasts": "Nombre d'épisodes dans le miniplayer",
@@ -286,6 +284,7 @@
   "Share QR Code": "Partage d'un QR Code",
   "Download": "Télécharger",
   "Download started": "Téléchargement lancé",
+  "Download - Error": "Le téléchargement a échoué. Veuillez réessayer plus tard.",
   "From RSS": "Issu d'un flux RSS",
   "User menu": "Menu utilisateur",
   "Podcast tags": "Mots-clés",
@@ -414,8 +413,6 @@
   "Listening progress bar":"Barre de progression de l'écoute",
   "Contract preview": "Aperçu du document",
   "Clear search":"Effacer la recherche",
-  "Show more days":"Afficher plus de jours",
-  "Show fewer days":"Afficher moins de jours",
   "Site menu":"Menu du site",
   "The episode is being processed":"L'épisode est en cours de traitement",
   "Rubrics": "Rubriques",
@@ -438,9 +435,10 @@
   "Filters - Emission groups": "Par groupes d'émissions",
   "Filters - Only my episodes": "Afficher uniquement mes épisodes",
   "Search - Emission groups placeholder": "Filtrer les groupes par nom",
+  "Search - Show hidden - Help message": "Cette option ne peut être modifiée que quand 'Épisodes à valider' vaut 'ne pas afficher les épisodes à valider'",
 
-  "Apple podcast - Error - Undefined": "Il n'a pas été possible de publier ce podcast en vidéo sur ApplePodcast (status : {status})",
-  "Apple podcast - Info - HLS_NOT_READY": "Le podcast n'est pas encore disponible en vidéo sur ApplePodcast, il devrait l'être d'ici quelques minutes",
+  "Apple podcasts - Error - Undefined": "Il n'a pas été possible de publier ce podcast en vidéo sur Apple Podcasts (status : {status})",
+  "Apple podcasts - Info - HLS_NOT_READY": "Le podcast n'est pas encore disponible en vidéo sur Apple Podcasts, il devrait l'être d'ici quelques minutes",
 
   "Auth error - Couldn't retrieve user info - Title": "Erreur de connexion",
   "Auth error - Couldn't retrieve user info - Message": "Une erreur est survenue lors de la récupération de vos informations d'utilisateur. Veuillez recharger la page. Si le problème persiste, merci de contacter notre support.",
@@ -472,6 +470,9 @@
   "Generic - Continue": "Continuer",
   
   "Generic - Action disabled - Not owner": "Cette action n'est pas disponible car vos droits ne vous permettent pas de modifier ou supprimer des éléments dont vous n'êtes pas propriétaire",
+
+  "Home - Focus has no content": "Il n'y a actuellement aucun contenu pour {name}.",
+  
   "RightsIndicator - Podcast - Not owner": "Ce podcast a été créé par un autre utilisateur, vous pouvez le consulter, mais vous ne pouvez pas le modifier.",
   "RightsIndicator - Cartouchier - Not owner": "Ce cartouchier a été créé par un autre utilisateur, vous pouvez le consulter, mais vous ne pouvez pas le modifier.",
   "RightsIndicator - PlaylistMedia - Not owner": "Ce bac a été créé par un autre utilisateur, vous pouvez le consulter, mais vous ne pouvez pas le modifier.",
@@ -506,5 +507,6 @@
   "PodcastPlayButton - Pause": "Mettre en pause « {title} », durée {duration}",
   "PodcastPlayButton - Play video": "Regarder « {title} » en vidéo, durée {duration}",
   "PodcastItem - Published on": "Publié le",
+  "PodcastImage - Description": "Description",
   "FormatSwitch - Format": "Format du fichier"
 }

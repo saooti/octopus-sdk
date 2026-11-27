@@ -2,7 +2,6 @@
   <footer
     id="footer"
     ref="footer"
-    role="contentinfo"
     class="d-flex align-items-center justify-content-between border-top mt-auto"
   >
     <div
@@ -57,6 +56,7 @@
         @selected="onOrganisationSelected"
       />
     </div>
+
     <div class="d-flex align-items-center">
       <div class="hosted-by">
         {{ t("Hosted by") }}<span class="ms-1 me-1 text-primary">Saooti</span>
@@ -72,6 +72,10 @@
       >
         <AcpmImage />
       </a>
+    </div>
+
+    <div class="version">
+      {{ fullVersion }}
     </div>
   </footer>
 </template>
@@ -99,6 +103,13 @@ const OrganisationChooserLight = defineAsyncComponent(
 const FooterGarSection = defineAsyncComponent(
   () => import("./FooterGarSection.vue"),
 );
+
+//Props
+const props = defineProps<{
+  /** App version, displayed at the bottom right of the footer */
+  version?: string;
+}>();
+
 const i18n = useI18n();
 const { t, locale } = useI18n();
 
@@ -133,6 +144,16 @@ const routerLinkSecondArray = computed(() => {
   return links;
 });
 
+const fullVersion = computed((): string => {
+  const parts: Array<string> = [];
+  if (props.version) {
+    parts.push(props.version);
+  }
+  if (__SDK_VERSION__) {
+    parts.push(`SDK ${__SDK_VERSION__}`);
+  }
+  return parts.join(' · ');
+});
 
 //Watch
 watch(language, () => changeLanguage());
@@ -184,6 +205,8 @@ async function onOrganisationSelected( organisation: Organisation | undefined): 
 
 <style scoped lang="scss">
 #footer {
+  // Anchors the version to the footer rather than to the viewport
+  position: relative;
   font-size: max(0.6rem, 12px);
   bottom: 0;
   z-index: 10;
@@ -198,6 +221,15 @@ async function onOrganisationSelected( organisation: Organisation | undefined): 
 
   .special-select-align-magic-trick {
     margin-left: 0.16rem;
+  }
+
+  .version {
+    position: absolute;
+    right: 6px;
+    bottom: 6px;
+    // Muted, but with enough contrast (RGAA 3.2): no opacity
+    color: var(--octopus-gray-text);
+    font-weight: 600;
   }
 }
 </style>

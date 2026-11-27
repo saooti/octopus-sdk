@@ -5,19 +5,49 @@
 ### Features
 
 - **[14959]** - Intégration librairie saooti-player
+- **[14510]** - Affichage du programme radio sur deux semaines
+
+### Accessibility
+
+- Amélioration retour visuel pour élément sélectionné
+- Correction petit soucis d'accessibilité avec logo dans TopBar
+- Ajout OctopusTabsList, un composant d'onglets accessible
 
 [14959]: https://trac.saooti.net/ticket/14959
+[14510]: https://trac.saooti.net/ticket/14510
 
-## 42.3.5 (En cours)
+## 42.3.5 (26/11/2026)
 
 ### Features
 
+- **[14991]** - Ajout nouveaux réseaux sociaux
+- **[15093]** - Activation du mode strict
 - `OctopusSelect` et `OctopusMultiselect` s'ouvrent vers le haut s'il n'y a pas
   assez de place vers le bas
 
 ### Fixes
 
+- **[14985]** - - Correction filtrage sur contenu dans la portée des droits
 - Correction fonctionnement de `ClassicEmojiPicker`
+- Correction et amélioration a11y de OctopusSelect
+- Désactivation risque XSS avec modales
+
+### Misc
+
+- **[14869]** - Infobulle pour expliquer option désactivée
+- **[15111]** - Affichage d'un message quand la rubrique en focus n'a pas de
+  contenu
+- **[15116]** - Ajout d'un debounce sur la recherche ClassicMultiselect +
+  OrganisationChooser
+- `{a11y}` Amélioration affichage switch de `ClassicCheckbox`
+- Ajoute de quoi afficher la version actuelle du front dans le footer
+
+[14869]: https://trac.saooti.net/ticket/14869
+[14985]: https://trac.saooti.net/ticket/14985
+[14991]: https://trac.saooti.net/ticket/14991
+[15093]: https://trac.saooti.net/ticket/15093
+[15111]: https://trac.saooti.net/ticket/15111
+[15116]: https://trac.saooti.net/ticket/15116
 
 ## 42.3.4 (9/11/2026)
 
@@ -86,6 +116,20 @@
 - Mise à jour dépendances
 
 [15065]: https://trac.saooti.net/ticket/15065
+
+## 42.3.2-fix2 (20/11/2026)
+
+### Fixes
+
+- **[14967]** - Correction téléchargement fichier avec pub
+- **[15125]** - Correction problèmes de sécurité
+  - Correction sécurité téléchargement fichiers
+  - Correction risque sur la déconnexion
+  - Correction retour à la page courante après connexion quand
+    son URL contient des paramètres
+
+[14967]: https://trac.saooti.net/ticket/14967
+[15125]: https://trac.saooti.net/ticket/15125
 
 ## 42.3.2-fix (10/11/2026)
 

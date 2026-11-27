@@ -154,8 +154,6 @@
   "Display previous": "Prikaži prejšnjo epizodo",
   "Play": "Predvajaj",
   "Pause": "Premor",
-  "Show description": "Prikaži opis",
-  "Hide description": "Skrij opis",
   "open left Menu": "Meni odpri/zapri",
   "Participant": "Sodelujoči",
   "Number of player podcasts": "Število podkastov v predvajalniku",
@@ -377,8 +375,6 @@
   "Listening progress bar": "Vrstica napredka poslušanja",
   "Contract preview": "Pregled pogodbe",
   "Clear search": "Počisti iskanje",
-  "Show more days": "Prikaži več dni",
-  "Show fewer days": "Prikaži manj dni",
   "Site menu": "Meni spletnega mesta",
   "The episode is being processed": "Epizoda je v obdelavi",
   "Rubrics": "Rubrike",
@@ -471,5 +467,11 @@
   "PodcastPlayButton - Pause": "Zaustavi »{title}«, trajanje {duration}",
   "PodcastPlayButton - Play video": "Oglejte si »{title}« v videu, trajanje {duration}",
   "PodcastItem - Published on": "Objavljeno dne",
-  "FormatSwitch - Format": "Format datoteke"
+  "FormatSwitch - Format": "Format datoteke",
+  "Home - Focus has no content": "Trenutno ni vsebine za {name}.",
+  "Download - Error": "Prenos ni uspel. Poskusite znova pozneje.",
+  "Search - Show hidden - Help message": "To možnost je mogoče spremeniti le, če je možnost »Epizode za potrditev« nastavljena na »ne prikaži epizod za potrditev«.",
+  "Apple podcasts - Error - Undefined": "Tega podcasta ni bilo mogoče objaviti kot video v Apple Podcasts (stanje: {status})",
+  "Apple podcasts - Info - HLS_NOT_READY": "Podcast še ni na voljo v obliki videa na Apple Podcasts, na voljo bi moral biti čez nekaj minut",
+  "PodcastImage - Description": "Opis"
 }
