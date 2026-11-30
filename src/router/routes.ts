@@ -20,7 +20,6 @@ const PlaylistsPage = () => import("../components/pages/PlaylistsPage.vue");
 const Error403Page = () => import("../components/pages/Error403Page.vue");
 const PageNotFound = () => import("../components/pages/PageNotFound.vue");
 const RadioPage = () => import("../components/pages/RadioPage.vue");
-const VideoPage = () => import("../components/pages/VideoPage.vue");
 const PageLogout = () => import("../components/pages/PageLogout.vue");
 const SmartLinkPage = () => import("../components/pages/SmartLinkPage.vue");
 
@@ -115,17 +114,6 @@ export const routes: Array<RouteRecordSingleView|RouteRecordSingleViewWithChildr
         meta:{
             // The page sets generalStore.contentToDisplay once its content is fetched
             displaysContent: true,
-            title: ""
-        }
-    },
-    {
-        path: "/main/pub/video/:podcastId(\\d+):title([^?]*)?:productor?",
-        name: "video",
-        component: VideoPage,
-        props: (route: RouteLocationNormalized) => ({
-            podcastId: parseInt(route.params.podcastId.toString(), 10),
-        }),
-        meta:{
             title: ""
         }
     },

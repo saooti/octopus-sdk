@@ -1,5 +1,5 @@
 // vite.config.js
-/* eslint-disable */
+ 
 import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
 import dts from 'unplugin-dts/vite';
@@ -93,7 +93,13 @@ export default defineConfig(({ mode }) => ({
     }
   },
   plugins: [
-    vue(),
+    vue({
+      template: {
+        compilerOptions: {
+          isCustomElement: tag => tag === 'saooti-player'
+        }
+      }
+    }),
     cleanStaleChunks(),
     // Skip type declaration generation in dev/watch builds (used for linking)
     // to keep rebuilds fast; run a full `npm run build` before publishing.
@@ -101,4 +107,4 @@ export default defineConfig(({ mode }) => ({
   ]
 }));
 
-/* eslint-enable */
+ 
