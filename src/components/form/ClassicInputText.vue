@@ -114,7 +114,7 @@
 
 <script setup lang="ts">
 import AsteriskIcon from "vue-material-design-icons/Asterisk.vue";
-import { computed, defineAsyncComponent, onMounted, onUnmounted, Ref, ref, useTemplateRef, watch, getCurrentInstance } from "vue";
+import { computed, defineAsyncComponent, nextTick, onMounted, onUnmounted, Ref, ref, useTemplateRef, watch, getCurrentInstance } from "vue";
 import { useI18n } from "vue-i18n";
 import ClassicHelpButton from "../misc/ClassicHelpButton.vue"; 
 const ClassicWysiwyg = defineAsyncComponent(
@@ -261,7 +261,23 @@ onUnmounted(() => {
  
 //Methods
 function addEmojiSelected(emoji: string) {
-    textValue.value = (textValue.value ?? "") + emoji;
+    const str = textValue.value ?? '';
+    // No input/textarea in wysiwyg mode: append at the end
+    const element = focusElementRef.value as HTMLInputElement | HTMLTextAreaElement | null;
+    if (!element) {
+        textValue.value = str + emoji;
+        return;
+    }
+
+    const idx = element.selectionStart ?? str.length;
+    textValue.value = str.slice(0, idx) + emoji + str.slice(idx);
+
+    // Give focus back to the field, caret after the emoji, so the user can keep typing
+    nextTick(() => {
+        const caret = idx + emoji.length;
+        element.focus();
+        element.setSelectionRange(caret, caret);
+    });
 }
 </script>
 

@@ -14,8 +14,13 @@
 - Ajout OctopusTabsList, un composant d'onglets accessible
 - Suppression `vue3-lazyload` (génère du html non conforme RGAA 8.2)
 
+### Fixes
+
+- **[15153]** - Correction ajout émojis avec ClassicInputText
+
 [14959]: https://trac.saooti.net/ticket/14959
 [14510]: https://trac.saooti.net/ticket/14510
+[15153]: https://trac.saooti.net/ticket/15153
 
 ## 42.3.5 (26/11/2026)
 

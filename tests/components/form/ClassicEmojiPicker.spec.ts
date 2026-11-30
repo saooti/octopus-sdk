@@ -3,6 +3,7 @@ vi.mock('vue-i18n', () => mockI18n());
 
 import ClassicEmojiPicker from '@/components/form/ClassicEmojiPicker.vue';
 import ClassicPopover from '@/components/misc/ClassicPopover.vue';
+import { Picker } from 'emoji-mart-vue-fast/src';
 import { mount, VueWrapper } from '@tests/utils';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { defineComponent, h } from 'vue';
@@ -47,5 +48,25 @@ describe('ClassicEmojiPicker', () => {
 
         expect(buttonId).toBe('emoji-picker-dropdowncomment');
         expect(target).toBe(buttonId);
+    });
+
+    it('emits the emoji and closes the popover on selection', async () => {
+        const clearClick = vi.fn();
+        const PopoverStub = defineComponent({
+            inheritAttrs: false,
+            setup(_, { expose, slots }) {
+                expose({ clearClick });
+                return () => slots.default?.();
+            }
+        });
+        const wrapper = await mount(ClassicEmojiPicker, {
+            stubs: { ClassicPopover: PopoverStub, Picker: true }
+        });
+        wrappers.push(wrapper);
+
+        await wrapper.findComponent(Picker).vm.$emit('select', { native: '😀' });
+
+        expect(wrapper.emitted('emojiSelected')).toEqual([['😀']]);
+        expect(clearClick).toHaveBeenCalledOnce();
     });
 });
