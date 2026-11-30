@@ -82,14 +82,13 @@
                                     :title="t('Episode name page', { name: planningItem.title })"
                                 >
                                     <img
-                                        v-lazy="
-                                            useProxyImageUrl(planningItem.podcastData.imageUrl, '150')
-                                        "
+                                        :src="useProxyImageUrl(planningItem.podcastData.imageUrl, '150')"
                                         width="150"
                                         height="150"
                                         class="m-2 program-item-img"
                                         aria-hidden="true"
                                         alt=""
+                                        loading="lazy"
                                         :title="t('Episode name image', { name: planningItem.podcastData.title })"
                                     >
                                     <div class="d-flex flex-column">

@@ -1,71 +1,72 @@
 <template>
-  <div class="emission-player-container">
-    <router-link
-      :to="{
-        name: 'emission',
-        params: { emissionId: emission.emissionId },
-      }"
-      :title="t('Series name page', { name: emission.name })"
-      class="d-flex flex-column text-dark"
-    >
-      <div v-if="rubriqueName" class="emission-player-item-info">
-        {{ rubriqueName }}
-      </div>
-      <div class="img-box">
-        <img
-          v-lazy="useProxyImageUrl(emission.imageUrl, '330')"
-          width="330"
-          height="330"
-          aria-hidden="true"
-          :title="t('Emission name image', { name: emission.name })"
-          :alt="t('Emission name image', { name: emission.name })"
-          class="img-box"
-        >
-      </div>
-      <div class="fw-bold text-uppercase text-truncate p-2">
-        {{ emission.name }}
-      </div>
-    </router-link>
-    <div
-      v-for="p in podcasts"
-      :key="p.podcastId"
-      class="border-top emission-item-border-color p-2 d-flex flex-column"
-    >
-      <div class="d-flex justify-content-between flex-grow-1">
-        <div class="d-flex flex-column">
-          <router-link
+    <div class="emission-player-container">
+        <router-link
             :to="{
-              name: 'podcast',
-              params: { podcastId: p.podcastId },
+                name: 'emission',
+                params: { emissionId: emission.emissionId },
             }"
-            :title="t('Episode name page', { name: p.title })"
-            class="d-flex flex-grow-1 align-items-center define-width text-dark"
-          >
-            <div class="fw-bold text-truncate">
-              {{ p.title }}
+            :title="t('Series name page', { name: emission.name })"
+            class="d-flex flex-column text-dark"
+        >
+            <div v-if="rubriqueName" class="emission-player-item-info">
+                {{ rubriqueName }}
             </div>
-          </router-link>
+            <div class="img-box">
+                <img
+                    loading="lazy"
+                    width="330"
+                    height="330"
+                    aria-hidden="true"
+                    :title="t('Emission name image', { name: emission.name })"
+                    :alt="t('Emission name image', { name: emission.name })"
+                    :src="useProxyImageUrl(emission.imageUrl, '330')"
+                    class="img-box"
+                >
+            </div>
+            <div class="fw-bold text-uppercase text-truncate p-2">
+                {{ emission.name }}
+            </div>
+        </router-link>
+        <div
+            v-for="p in podcasts"
+            :key="p.podcastId"
+            class="border-top emission-item-border-color p-2 d-flex flex-column"
+        >
+            <div class="d-flex justify-content-between flex-grow-1">
+                <div class="d-flex flex-column">
+                    <router-link
+                        :to="{
+                            name: 'podcast',
+                            params: { podcastId: p.podcastId },
+                        }"
+                        :title="t('Episode name page', { name: p.title })"
+                        class="d-flex flex-grow-1 align-items-center define-width text-dark"
+                    >
+                        <div class="fw-bold text-truncate">
+                            {{ p.title }}
+                        </div>
+                    </router-link>
+                </div>
+                <PodcastPlayBasicButton
+                    :podcast="p"
+                />
+            </div>
         </div>
-        <PodcastPlayBasicButton
-          :podcast="p"
-        />
-      </div>
+        <div
+            v-if="buttonMore && podcasts.length === nbPodcasts"
+            class="border-top emission-item-border-color p-2 octopus-bg d-flex justify-content-center"
+        >
+            <router-link
+                :to="{
+                    name: 'emission',
+                    params: { emissionId: emission.emissionId },
+                }"
+                class="btn"
+            >
+                {{ t("More episodes") }}
+            </router-link>
+        </div>
     </div>
-    <div
-      v-if="buttonMore && podcasts.length === nbPodcasts"
-      class="border-top emission-item-border-color p-2 octopus-bg d-flex justify-content-center"
-    >
-      <router-link
-        :to="{
-          name: 'emission',
-          params: { emissionId: emission.emissionId },
-        }"
-        class="btn"
-      >
-        {{ t("More episodes") }}
-      </router-link>
-    </div>
-  </div>
 </template>
 
 <script setup lang="ts">
@@ -81,10 +82,10 @@ const PodcastPlayBasicButton = defineAsyncComponent(() => import("../podcasts/Po
 
 //Props 
 const props = defineProps({
-  emission: { default: () => ({}), type: Object as () => Emission },
-  /** Number of podcasts to display (default: 2); if set to 0, no podcasts will be displayed */
-  nbPodcasts: { default: undefined, type: Number },
-  rubriqueName: { default: undefined, type: String },
+    emission: { default: () => ({}), type: Object as () => Emission },
+    /** Number of podcasts to display (default: 2); if set to 0, no podcasts will be displayed */
+    nbPodcasts: { default: undefined, type: Number },
+    rubriqueName: { default: undefined, type: String },
 })
 
 //Data 
@@ -104,25 +105,25 @@ onBeforeMount(()=>loadPodcasts())
 
 //Methods
 async function loadPodcasts(): Promise<void> {
-  if (props.nbPodcasts === 0) {
-    return;
-  }
+    if (props.nbPodcasts === 0) {
+        return;
+    }
 
-  const nb = props.nbPodcasts ? props.nbPodcasts : 2;
-  const data = await classicApi.fetchData<ListClassicReturn<Podcast>>({
-    api: 0,
-    path: "podcast/search",
-    parameters: {
-      emissionId: props.emission.emissionId,
-      size: nb,
-      includeStatus: ["READY", "PROCESSING"],
-    },
-    specialTreatement: true,
-  });
-  if (0 === data.count) {
-    activeEmission.value = false;
-  }
-  podcasts.value = data.result;
+    const nb = props.nbPodcasts ? props.nbPodcasts : 2;
+    const data = await classicApi.fetchData<ListClassicReturn<Podcast>>({
+        api: 0,
+        path: "podcast/search",
+        parameters: {
+            emissionId: props.emission.emissionId,
+            size: nb,
+            includeStatus: ["READY", "PROCESSING"],
+        },
+        specialTreatement: true,
+    });
+    if (0 === data.count) {
+        activeEmission.value = false;
+    }
+    podcasts.value = data.result;
 }
 </script>
 

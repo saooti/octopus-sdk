@@ -76,9 +76,6 @@ export async function mount(component: Component, options?: {
             mocks: {
                 $t: localisation
             },
-            directives: {
-                lazy: vi.fn
-            },
             plugins: [pinia],
             stubs,
             components: options?.globalComponents,

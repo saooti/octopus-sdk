@@ -54,7 +54,6 @@
     "vue-material-design-icons": "^5.3.1",
     "vue-recaptcha": "^2.0.3",
     "vue-select": "^4.0.0-beta.6",
-    "vue3-lazyload": "^0.4.2",
     "vue3-swatches": "^1.2.4"
   },
   "devDependencies": {
@@ -105,8 +104,8 @@
     "url": "git+https://github.com/saooti/octopus-sdk.git"
   },
   "peerDependencies": {
-    "@saooti/saooti-player": "^0.3.0",
     "@eslint/js": "^10.0.1",
+    "@saooti/saooti-player": "^0.3.0",
     "@stylistic/eslint-plugin": "^5.10.0",
     "dayjs": "^1.11.0",
     "eslint-plugin-vue": "^10.9.1",

@@ -1,29 +1,29 @@
 <template>
-  <div
-    class="img-box img-box-podcast position-relative flex-shrink-0 mb-3 me-3 float-start"
-  >
-    <img
-      v-lazy="
-        radio.imageUrl
-          ? useProxyImageUrl(radio.imageUrl, '270')
-          : '/img/emptyradio.webp'
-      "
-      width="270"
-      height="270"
-      aria-hidden="true"
-        alt=""
-      
-      class="img-box img-box-podcast"
-      :title="t('Canal name image', { name: radio.name })"
-    />
-    <button class="radio-play-button" @click="playRadio">
-      <PlayIcon v-if="!playingRadio" :title="t('Play')" :size="40" />
-      <PodcastIsPlaying v-else />
-      <div class="mx-2">
-        {{ playText }}
-      </div>
-    </button>
-  </div>
+    <div
+        class="img-box img-box-podcast position-relative flex-shrink-0 mb-3 me-3 float-start"
+    >
+        <img
+            :src="imageUrl"
+            width="270"
+            height="270"
+            aria-hidden="true"
+            alt=""
+            loading="lazy"
+            class="img-box img-box-podcast"
+            :title="t('Canal name image', { name: radio.name })"
+        >
+        <button class="radio-play-button" @click="playRadio">
+            <PlayIcon
+                v-if="!playingRadio"
+                :title="t('Play')"
+                :size="40"
+            />
+            <PodcastIsPlaying v-else />
+            <div class="mx-2">
+                {{ playText }}
+            </div>
+        </button>
+    </div>
 </template>
 
 <script setup lang="ts">
@@ -38,7 +38,7 @@ const PodcastIsPlaying = defineAsyncComponent(() => import("../podcasts/PodcastI
 
 //Props 
 const props = defineProps<{
-  radio: Canal;
+    radio: Canal;
 }>();
 
 //Composables
@@ -48,26 +48,27 @@ const { playerStatus, radioPlaying } = useSaootiPlayer();
 
 //Computed
 const playingRadio = computed(() => {
-  return radioPlaying.value === props.radio.id;
+    return radioPlaying.value === props.radio.id;
 });
 
 const playText = computed(() => {
-  return playingRadio.value && "PLAYING" === playerStatus.value ? t("Pause") : t("Play");
+    return playingRadio.value && "PLAYING" === playerStatus.value ? t("Pause") : t("Play");
 });
 
+const imageUrl = computed((): string => props.radio.imageUrl ? useProxyImageUrl(props.radio.imageUrl, '270') : '/img/emptyradio.webp')
 
 //Methods
 function playRadio(): void {
-  if (!props.radio) {
-    return;
-  }
+    if (!props.radio) {
+        return;
+    }
 
-  if (playingRadio.value) {
-    saootiPlayer.togglePlay();
-  } else {
-    saootiPlayer.playRadio(props.radio.id);
+    if (playingRadio.value) {
+        saootiPlayer.togglePlay();
+    } else {
+        saootiPlayer.playRadio(props.radio.id);
     //secured: props.radio.organisationId === authStore.authOrganisation?.id && "SECURED"===authStore.authOrganisation?.privacy
-  }
+    }
 }
 </script>
 

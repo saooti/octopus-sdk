@@ -12,6 +12,7 @@
 - Amélioration retour visuel pour élément sélectionné
 - Correction petit soucis d'accessibilité avec logo dans TopBar
 - Ajout OctopusTabsList, un composant d'onglets accessible
+- Suppression `vue3-lazyload` (génère du html non conforme RGAA 8.2)
 
 [14959]: https://trac.saooti.net/ticket/14959
 [14510]: https://trac.saooti.net/ticket/14510

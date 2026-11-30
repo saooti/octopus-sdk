@@ -16,12 +16,13 @@
             :title="t('Episode name page', { name: podcastRadio.title })"
         >
             <img
-                v-lazy="useProxyImageUrl(podcastRadio.imageUrl, '80')"
+                :src="useProxyImageUrl(podcastRadio.imageUrl, '80')"
                 width="80"
                 height="80"
                 class="small-img-box"
                 aria-hidden="true"
                 alt=""
+                loading="lazy"
                 :title="t('Episode name image', { name: podcastRadio.title })"
             >
             <div>{{ podcastRadio.title }}</div>
