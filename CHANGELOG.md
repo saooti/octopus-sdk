@@ -13,10 +13,15 @@
 - Correction petit soucis d'accessibilité avec logo dans TopBar
 - Ajout OctopusTabsList, un composant d'onglets accessible
 - Suppression `vue3-lazyload` (génère du html non conforme RGAA 8.2)
+- Activation au clavier (Espace) des boutons des menus déroulants de
+  `CategoryList`, `CommentList`, `CommentMoreActions` et `ShareAnonymous`
 
 ### Fixes
 
 - **[15153]** - Correction ajout émojis avec ClassicInputText
+- Correction styles absents des notifications (`MessageModal`) en production
+- Correction clic souris sur les boutons des menus `ClassicPopover` (dont
+  « Déconnexion » du menu utilisateur)
 
 [14959]: https://trac.saooti.net/ticket/14959
 [14510]: https://trac.saooti.net/ticket/14510

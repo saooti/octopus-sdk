@@ -53,7 +53,7 @@ describe('ShareAnonymous', () => {
 
         const smartLinkButton = Array.from(appElement.querySelectorAll('button'))
             .find(button => button.textContent?.trim() === localisation('SmartLink - Share link'));
-        smartLinkButton?.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+        smartLinkButton?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
 
         expect(open).toHaveBeenCalledOnce();
         wrapper.unmount();

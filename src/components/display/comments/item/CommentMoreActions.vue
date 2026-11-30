@@ -43,8 +43,7 @@
                 <button
                     v-if="action.condition"
                     class="octopus-dropdown-item c-hand"
-                    @mousedown="action.actionClick"
-                    @keydown.enter="action.actionClick"
+                    @click="action.actionClick"
                 >
                     {{ action.title }}
                 </button>

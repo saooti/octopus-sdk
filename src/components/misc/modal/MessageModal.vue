@@ -50,13 +50,15 @@
 </template>
 
 <script setup lang="ts">
-import ClassicModal from "../modal/ClassicModal.vue";
 import ClassicLoading from "../../form/ClassicLoading.vue";
-import { onMounted, ref, useTemplateRef } from "vue";
+import { defineAsyncComponent, nextTick, ref, useTemplateRef, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import displayHelper from "../../../helper/displayHelper"; 
 import stringHelper from "../../../helper/stringHelper";
-//Props 
+// Async on purpose: only the dynamic import loads ClassicModal's CSS chunk in
+// production builds, a static one relies on another consumer having loaded it
+const ClassicModal = defineAsyncComponent(() => import("../modal/ClassicModal.vue"));
+//Props
 const props = defineProps({
     title: { default: undefined, type: String },
     closable: { default: true, type: Boolean },
@@ -88,11 +90,13 @@ const focusElementRef = useTemplateRef('focusElement');
 const { t } = useI18n();
 
 
-onMounted(()=>{
-    if (props.focus) {
-        (focusElementRef?.value as HTMLElement)?.focus();
+// The button is in the async ClassicModal: wait for it to be rendered
+watch(focusElementRef, (element) => {
+    if (props.focus && element) {
+        // After ClassicModal's own mount (showModal and its autofocus)
+        nextTick(() => (element as HTMLElement).focus());
     }
-})
+}, { once: true });
 
 //Mehods
 function closePopup(): void {

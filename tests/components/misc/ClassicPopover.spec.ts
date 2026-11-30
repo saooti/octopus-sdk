@@ -261,6 +261,29 @@ describe('ClassicPopover', () => {
 
             expect(routerPush).toHaveBeenCalledWith('/page?foo=bar#anchor');
         });
+
+        // Focus moves to a button on mousedown: closing then would swallow its click
+        it('keeps the popover open until the click on a button item', async () => {
+            await mount({ onlyClick: true });
+            await openViaClick();
+
+            const onClick = vi.fn();
+            const button = document.createElement('button');
+            button.className = 'octopus-dropdown-item';
+            button.addEventListener('click', onClick);
+            getPopoverEl().appendChild(button);
+
+            targetElement.dispatchEvent(new FocusEvent('focusout', { relatedTarget: button }));
+            await nextTick();
+            expect(isVisible()).toBe(true);
+
+            button.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }));
+            // Closed on nextTick, rendered on the following one
+            await nextTick();
+            await nextTick();
+            expect(onClick).toHaveBeenCalledOnce();
+            expect(isVisible()).toBe(false);
+        });
     });
 
     describe('keyboard navigation (onlyClick=true)', () => {

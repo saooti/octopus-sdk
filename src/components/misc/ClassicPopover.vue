@@ -322,14 +322,16 @@ function onPopoverKeydown(event: KeyboardEvent): void {
     }
 }
 function onPopoverClick(event: MouseEvent): void {
-    // Only keyboard activation: mouse is handled by the target focusout
-    if (!props.onlyClick || 0 !== event.detail) {
+    if (!props.onlyClick) {
         return;
     }
-    if ((event.target as HTMLElement).closest(".octopus-dropdown-item")) {
-        // Let the item handlers run first
-        nextTick(() => closeAndRestoreFocus());
+    const item = (event.target as HTMLElement).closest(".octopus-dropdown-item");
+    // Mouse click on a link: already handled by the target focusout
+    if (!item || (0 !== event.detail && (item as HTMLAnchorElement).href)) {
+        return;
     }
+    // Keyboard activation, or mouse click on a button: let the item handlers run first
+    nextTick(() => closeAndRestoreFocus());
 }
 
 function clearDataBlur(e: FocusEvent) {
@@ -366,8 +368,10 @@ function clearDataBlur(e: FocusEvent) {
     ) {
         return;
     }
+    // Button: focus moves to it on mousedown, closing now would hide it before
+    // the click. Its click closes the popover (see onPopoverClick)
     if (!(myElement as HTMLAnchorElement).href) {
-        return clearClick();
+        return;
     }
     if (myElement.classList.contains("realLink")) {
         myElement.click();

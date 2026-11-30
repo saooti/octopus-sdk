@@ -26,8 +26,7 @@
                     :key="button.title"
                     class="btn-transparent d-flex flex-nowrap justify-content-start align-items-center octopus-dropdown-item py-2"
                     :title="button.title"
-                    @mousedown="clickButton(button.emitName)"
-                    @click="0 === $event.detail && clickButton(button.emitName)"
+                    @click="clickButton(button.emitName)"
                 >
                     <component :is="button.icon" />
                     <span class="ms-1">{{ button.title }}</span>
