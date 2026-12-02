@@ -99,6 +99,18 @@
     --octopus-smartlink-title-fontsize: 1.5rem;
 
     // Titles
+    --octopus-h1-font-family: var(--octopus-font-family);
+    --octopus-h2-font-family: var(--octopus-font-family);
+    --octopus-h3-font-family: var(--octopus-font-family);
+    --octopus-h4-font-family: var(--octopus-font-family);
+    --octopus-h5-font-family: var(--octopus-font-family);
+    --octopus-h6-font-family: var(--octopus-font-family);
+    --octopus-h1-letter-spacing: -0.03em;
+    --octopus-h2-letter-spacing: -0.03em;
+    --octopus-h3-letter-spacing: -0.03em;
+    --octopus-h4-letter-spacing: -0.03em;
+    --octopus-h5-letter-spacing: -0.03em;
+    --octopus-h6-letter-spacing: -0.03em;
     --octopus-h1-color-fg: var(--octopus-gray-text);
     --octopus-h1-font-size: 1.5rem;
     --octopus-h1-font-size-mobile: 1.2rem;

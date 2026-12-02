@@ -58,10 +58,15 @@ input:not([class^="vs__"]), button:not([class^="vs__"]), select:not([class^="vs_
 	}
 
 	h1,.h1{
+		font-family: var(--octopus-h1-font-family);
 		font-size: var(--octopus-h1-font-size);
 		text-align: center;
 		color: var(--octopus-h1-color-fg);
 		margin-bottom: 1rem;
+
+		&:not(.text-uppercase){
+			letter-spacing: var(--octopus-h1-letter-spacing);
+		}
 
 		@media (width <= 500px){
 			font-size: var(--octopus-h1-font-size-mobile);
@@ -70,8 +75,13 @@ input:not([class^="vs__"]), button:not([class^="vs__"]), select:not([class^="vs_
 	}
 
 	h2,.h2{
+		font-family: var(--octopus-h2-font-family);
 		color: var(--octopus-h2-color-fg);
 		font-size: var(--octopus-h2-font-size);
+
+		&:not(.text-uppercase){
+			letter-spacing: var(--octopus-h2-letter-spacing);
+		}
 
 		@media (width <= 500px) {
 			font-size: var(--octopus-h2-font-size-mobile);
@@ -79,30 +89,46 @@ input:not([class^="vs__"]), button:not([class^="vs__"]), select:not([class^="vs_
 	}
 
 	h3,.h3{
+		font-family: var(--octopus-h3-font-family);
 		font-size: 1.05rem;
+
+		&:not(.text-uppercase){
+			letter-spacing: var(--octopus-h3-letter-spacing);
+		}
 	}
 
 	h4,.h4{
+		font-family: var(--octopus-h4-font-family);
 		font-size: 1rem;
+
+		&:not(.text-uppercase){
+			letter-spacing: var(--octopus-h4-letter-spacing);
+		}
 	}
 
 	h5,.h5{
+		font-family: var(--octopus-h5-font-family);
 		font-size: .80rem;
+
+		&:not(.text-uppercase){
+			letter-spacing: var(--octopus-h5-letter-spacing);
+		}
 	}
 
 	h6,.h6{
+		font-family: var(--octopus-h6-font-family);
 		font-size: .60rem;
 		display: flex;
     	align-items: center;
 		font-weight: normal;
+
+		&:not(.text-uppercase){
+			letter-spacing: var(--octopus-h6-letter-spacing);
+		}
 	}
 
 
 	h1,h2,h3,h4,h5,h6,.h1,.h2,.h3,.h4,.h5,.h6{
-		&:not(.text-uppercase){
-			letter-spacing: -0.03em;
-		}
-
 		margin-top: 0;
 		margin-bottom:0;
 		font-weight: 600;

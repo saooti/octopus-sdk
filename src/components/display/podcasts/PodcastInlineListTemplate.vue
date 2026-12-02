@@ -6,7 +6,11 @@
                 v-if="titleIcon"
                 class="me-1"
             />
-            <component :is="titleTag" class="mb-0">
+            <component
+                :is="titleTag"
+                class="mb-0"
+                :class="titleClass"
+            >
                 {{ title }}
             </component>
         </div>
@@ -96,6 +100,8 @@ const props = defineProps({
     noRubriquageId: { default: () => [], type: Array as () => Array<number> },
     podcastId: { default: undefined, type: Number },
     titleTag: { default: "h2", type: String },
+    /** Class added to the title, e.g. `h1` to look like an `h1` whatever its tag */
+    titleClass: { default: "", type: String },
     /** Hide sort options */
     noSort: { default: false, type: Boolean }
 })

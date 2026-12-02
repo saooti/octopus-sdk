@@ -12,6 +12,7 @@
         :rubrique-id="rubriqueId"
         :no-rubriquage-id="noRubriquageId"
         :title-tag="titleTag"
+        :title-class="titleClass"
         :no-sort="noSort"
         @sort-chrono="sortChrono"
         @sort-popular="sortPopular"
@@ -73,6 +74,8 @@ const props = defineProps({
     season: { default: undefined, type: Number },
     lastThreeMonths: { default: false, type: Boolean },
     titleTag: { default: "h2", type: String },
+    /** Class added to the title, e.g. `h1` to look like an `h1` whatever its tag */
+    titleClass: { default: "", type: String },
     podcastTitleTag: { default: "h3", type: String },
     /** The podcast from which suggestions are made */
     podcastId: { type: Number },

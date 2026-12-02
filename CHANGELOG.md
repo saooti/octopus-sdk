@@ -2,6 +2,15 @@
 
 ## 42.4.1 (En cours)
 
+### Features
+
+- Variables CSS `--octopus-h1-font-family` à `--octopus-h6-font-family`
+  (police des titres, `--octopus-font-family` par défaut)
+- Variables CSS `--octopus-h1-letter-spacing` à `--octopus-h6-letter-spacing`
+  (espacement des lettres des titres, `-0.03em` par défaut)
+- `PodcastInlineList` : prop `titleClass`, classe ajoutée au titre (ex : `h1`
+  pour lui donner le style d'un `h1` sans changer sa balise)
+
 ### Fixes
 
 -  Correction appel API pour `LiveList`

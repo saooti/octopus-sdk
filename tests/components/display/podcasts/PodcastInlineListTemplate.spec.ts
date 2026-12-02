@@ -22,6 +22,16 @@ describe('PodcastInlineListTemplate', () => {
         });
     });
 
+    describe('title', () => {
+        it('keeps its tag with a style class', async () => {
+            const wrapper = await mount({ title: 'Nos podcasts', titleClass: 'h1' });
+            const title = wrapper.find('h2');
+            expect(title.text()).toBe('Nos podcasts');
+            expect(title.classes()).toContain('h1');
+            expect(wrapper.find('h1').exists()).toBe(false);
+        });
+    });
+
     describe('accessibility', () => {
         const pressedStates = async (popularSort: boolean) => {
             const wrapper = await mount({ popularSort });
