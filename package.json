@@ -105,7 +105,7 @@
   },
   "peerDependencies": {
     "@eslint/js": "^10.0.1",
-    "@saooti/saooti-player": "^0.3.0",
+    "@saooti/saooti-player": "^0.3.1",
     "@stylistic/eslint-plugin": "^5.10.0",
     "dayjs": "^1.11.0",
     "eslint-plugin-vue": "^10.9.1",

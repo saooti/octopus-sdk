@@ -59,6 +59,15 @@ describe('FooterSection', () => {
         it('displays only SDK version without a version prop', async () => {
             const wrapper = await mount(FooterSection, { shallow: true });
             expect(wrapper.find('.version').text()).toMatch(/^SDK /);
+            expect(wrapper.find('.version').text()).not.toContain('Player');
+        });
+
+        it('displays the player version after the SDK version', async () => {
+            const wrapper = await mount(FooterSection, {
+                shallow: true,
+                props: { version: '41.16.0', playerVersion: '0.3.1' }
+            });
+            expect(wrapper.find('.version').text()).toMatch(/^41\.16\.0 · SDK .+ · Player 0\.3\.1$/);
         });
     });
 });

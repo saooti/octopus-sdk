@@ -15,6 +15,11 @@
 
 -  Correction appel API pour `LiveList`
 
+### Misc
+
+- Mise à jour saooti-player en 0.3.1
+- Affichage de la version du player dans le footer
+
 ## 42.4.0 (30/11/2026)
 
 ### Features

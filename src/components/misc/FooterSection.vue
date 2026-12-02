@@ -108,6 +108,8 @@ const FooterGarSection = defineAsyncComponent(
 const props = defineProps<{
   /** App version, displayed at the bottom right of the footer */
   version?: string;
+  /** Version of @saooti/saooti-player installed in the app, displayed after the SDK version */
+  playerVersion?: string;
 }>();
 
 const i18n = useI18n();
@@ -151,6 +153,9 @@ const fullVersion = computed((): string => {
   }
   if (__SDK_VERSION__) {
     parts.push(`SDK ${__SDK_VERSION__}`);
+  }
+  if (props.playerVersion) {
+    parts.push(`Player ${props.playerVersion}`);
   }
   return parts.join(' · ');
 });
