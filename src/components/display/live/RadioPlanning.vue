@@ -1,6 +1,10 @@
 <template>
     <section class="module-box">
-        <h2 id="radio-planning-title" class="mb-3">
+        <h2
+            v-if="!labelledBy"
+            id="radio-planning-title"
+            class="mb-3"
+        >
             {{ t("Program") }}
         </h2>
         <div class="py-3">
@@ -8,7 +12,7 @@
                 v-model:tab="daySelected"
                 :tabs="arrayDays"
                 :prefix
-                labelled-by="radio-planning-title"
+                :labelled-by="labelledBy ?? 'radio-planning-title'"
                 extend
                 indicator="arrow"
             >
@@ -53,12 +57,13 @@
                         :key="period.id"
                     >
                         <template v-if="planning[daySelected][period.id].length">
-                            <h3
+                            <component
+                                :is="periodHeading"
                                 :id="'planning-period-' + period.id"
-                                class="fw-bold my-3 pb-2 border-bottom border-primary text-primary"
+                                class="h3 fw-bold my-3 pb-2 border-bottom border-primary text-primary"
                             >
                                 {{ period.title }}
-                            </h3>
+                            </component>
                             <div
                                 v-for="planningItem in planning[daySelected][period.id]"
                                 :id="
@@ -139,6 +144,11 @@ interface Day extends TabItem {
 //Props 
 const props = defineProps({
     radio: { default: undefined, type: Object as () => Canal },
+    /**
+     * Id of an existing heading titling the planning (e.g. the page's h1):
+     * replaces the component's own h2, the period headings become h2
+     */
+    labelledBy: { default: undefined, type: String },
 })
 
 //Data 
@@ -165,6 +175,8 @@ const MORNING_CUTOFF = 14;
 const AFTERNOON_CUTOFF = 19;
 
 //Computed
+/** Period headings are one level below the planning's title */
+const periodHeading = computed(() => props.labelledBy ? 'h2' : 'h3');
 const periodOfDay = computed(() => {
     return [{
         id: "morning",

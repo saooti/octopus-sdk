@@ -10,6 +10,9 @@
   (espacement des lettres des titres, `-0.03em` par défaut)
 - `PodcastInlineList` : prop `titleClass`, classe ajoutée au titre (ex : `h1`
   pour lui donner le style d'un `h1` sans changer sa balise)
+- `RadioPlanning` : prop `labelledBy`, id d'un titre existant (ex : le `h1`
+  de la page) qui remplace son propre `h2` ; les titres des périodes passent
+  alors en `h2`
 
 ### Fixes
 
