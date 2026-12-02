@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 42.4.1 (En cours)
+
+### Fixes
+
+-  Correction appel API pour `LiveList`
+
 ## 42.4.0 (30/11/2026)
 
 ### Features
