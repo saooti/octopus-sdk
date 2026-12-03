@@ -1,6 +1,10 @@
 :root {
     // Colors
     --octopus-background: oklch(100% 0 0deg);
+
+    // Background of the page areas (`.page-box`), the boxes inside them
+    // (`.module-box`, inputs…) keeping `--octopus-background`
+    --octopus-page-background: var(--octopus-background);
     --octopus-primary: oklch(55% 0.118 159.16deg);
     --octopus-secondary: oklch(90% 0 0deg);
     --octopus-tertiary: oklch(45.74% 0.0822 222.06deg);

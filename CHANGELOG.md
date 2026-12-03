@@ -4,6 +4,9 @@
 
 ### Features
 
+- Variable CSS `--octopus-page-background` : fond des pages (`.page-box`),
+  `--octopus-background` par défaut ; les blocs (`.module-box`, champs…)
+  gardent `--octopus-background`
 - Variables CSS `--octopus-h1-font-family` à `--octopus-h6-font-family`
   (police des titres, `--octopus-font-family` par défaut)
 - Variables CSS `--octopus-h1-letter-spacing` à `--octopus-h6-letter-spacing`
