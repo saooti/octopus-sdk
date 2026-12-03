@@ -160,8 +160,8 @@ export const useRights = () => {
     }
 
     function getDuplicatePodcastRight(): ActionRight {
-        // Same as creation but notably without PODCAST_CRUD and RESTRICTED_ANIMATION
-        return roleContainsAny('ADMIN', 'ORGANISATION', 'PRODUCTION', 'RESTRICTED_PRODUCTION')
+        // Same as creation but notably without PODCAST_CRUD
+        return roleContainsAny('ADMIN', 'ORGANISATION', 'PRODUCTION', 'RESTRICTED_PRODUCTION', 'RESTRICTED_ANIMATION')
             ? ActionRight.Allowed
             : ActionRight.DeniedNoRight;
     }
