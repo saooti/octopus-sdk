@@ -18,8 +18,18 @@
 
 -  Correction appel API pour `LiveList`
 
+### Accessibility
+
+- `SnackBar` :
+  - messages annoncés par les lecteurs d'écran (région `role="status"`, RGAA
+    7.5)
+  - les messages ne se ferment plus au clic (fermeture à la souris uniquement),
+    seulement après `holdTime` ; leur fermeture est suspendue pendant leur
+    survol
+
 ### Misc
 
+- Export direct de `SnackBar` (en plus de `getSnackbar`)
 - Mise à jour saooti-player en 0.3.1
 - Affichage de la version du player dans le footer
 

@@ -48,6 +48,7 @@ import ClassicNotifications from "./src/components/misc/ClassicNotifications.vue
 import SkipToContent from "./src/components/misc/SkipToContent.vue";
 import ExternalLink from "./src/components/misc/ExternalLink.vue";
 import LoadingOverlay from "./src/components/misc/LoadingOverlay.vue";
+import SnackBar from "./src/components/misc/SnackBar.vue";
 import OctopusTabsList from "./src/components/nav/OctopusTabsList.vue";
 import OctopusTabsPanel from "./src/components/nav/OctopusTabsPanel.vue";
 /** @deprecated Use OctopusTabsList & OctopusTabsPanel */
@@ -60,6 +61,7 @@ export {
     SkipToContent,
     ExternalLink,
     LoadingOverlay,
+    SnackBar,
     OctopusTabsList,
     OctopusTabsPanel
 }
