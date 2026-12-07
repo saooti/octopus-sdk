@@ -37,7 +37,6 @@
                 <template #octopusSlide="{ option, index }">
                     <LiveItem
                         :fetch-conference="option"
-                        @delete-item="deleteLive(index)"
                         @update-item="updateLive($event, index)"
                     />
                 </template>
@@ -199,8 +198,5 @@ async function fetchContent(): Promise<void> {
         console.error(error);
     }
     endLoading();
-}
-function deleteLive(index: number): void {
-    lives.value.splice(index, 1);
 }
 </script>

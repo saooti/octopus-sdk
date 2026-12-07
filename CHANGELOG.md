@@ -6,6 +6,12 @@
 
 - Export style focus
 
+### Fixes
+
+- **[14899]** - Correction suppression de lives en cas d'API indisponible
+
+[14899]: https://trac.saooti.net/ticket/14899
+
 ## 42.4.1 (03/12/2026)
 
 ### Features
