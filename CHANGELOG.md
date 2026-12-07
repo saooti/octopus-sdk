@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 42.4.2 (En cours)
+
+### Features
+
+- Export style focus
+
 ## 42.4.1 (03/12/2026)
 
 ### Features
