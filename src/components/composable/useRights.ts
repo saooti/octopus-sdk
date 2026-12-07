@@ -38,7 +38,7 @@ type SyncRightFns = Record<string, (...args: any[]) => ActionRight>;
 // Keys that do not match the naming convention are dropped (mapped to never).
 type CanFns<T extends SyncRightFns> = {
     [K in keyof T as K extends `get${infer A}Right` ? `can${A}` : never]:
-        T[K] extends (...args: infer P) => ActionRight ? (...args: P) => boolean : never;
+    T[K] extends (...args: infer P) => ActionRight ? (...args: P) => boolean : never;
 };
 
 /**
@@ -106,11 +106,17 @@ export const useRights = () => {
             : ActionRight.DeniedNoRight;
     }
 
+    function getCreateImportEmissionRight(): ActionRight {
+        return roleContainsAny('ADMIN', 'ORGANISATION', 'PRODUCTION', 'EDITION')
+            ? ActionRight.Allowed
+            : ActionRight.DeniedNoRight;
+    }
+
     function getEditEmissionRight(emission: Emission): ActionRight {
         if (!hasSufficientScope(emission.rubriqueIds)) {
             return ActionRight.DeniedInsufficientScope;
         }
-        
+
         if (
             (!emission.emissionId && getCreateEmissionRight() === ActionRight.Allowed) ||
             roleContainsAny('ADMIN', 'ORGANISATION', 'PRODUCTION')
@@ -124,6 +130,16 @@ export const useRights = () => {
                 : ActionRight.DeniedNotOwner;
         }
         return ActionRight.DeniedNoRight;
+    }
+
+    function getEditImportEmissionRight(emission: Emission): ActionRight {
+        if (!hasSufficientScope(emission.rubriqueIds)) {
+            return ActionRight.DeniedInsufficientScope;
+        }
+
+        return roleContainsAny('ADMIN', 'ORGANISATION', 'PRODUCTION', 'EDITION')
+            ? ActionRight.Allowed
+            : ActionRight.DeniedNoRight;
     }
 
     function getDeleteEmissionRight(emission: Emission): ActionRight {
@@ -376,6 +392,7 @@ export const useRights = () => {
             : ActionRight.DeniedNoRight;
     }
 
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     function getEditMixRight(_element: Mix): ActionRight {
         return getCreateMixRight();
     }
@@ -470,7 +487,9 @@ export const useRights = () => {
     const rightFns = {
         // Emissions
         getCreateEmissionRight,
+        getCreateImportEmissionRight,
         getEditEmissionRight,
+        getEditImportEmissionRight,
         getDeleteEmissionRight,
         getEditCommentsConfigEmissionRight,
         // Podcasts

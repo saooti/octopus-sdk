@@ -4,6 +4,7 @@
 
 ### Features
 
+- **[15142]** - Ajout droits pour création/édition émissions importées
 - Export style focus
 
 ### Fixes
@@ -11,6 +12,7 @@
 - **[14899]** - Correction suppression de lives en cas d'API indisponible
 
 [14899]: https://trac.saooti.net/ticket/14899
+[15142]: https://trac.saooti.net/ticket/15142
 
 ## 42.4.1 (03/12/2026)
 
