@@ -27,7 +27,8 @@
                 type="radio"
                 :name="computedId"
                 :value="option.value"
-                :disabled="isDisabled"
+                :disabled="isDisabled || option.disabled"
+                :aria-describedby="option.disabled ? option.disabledDescribedby : undefined"
                 @input="onChange($event.target.value)"
             >
             <label class="c-hand" :for="computedId + option.value">
@@ -39,7 +40,7 @@
     </div>
 </template>
 
-<script setup generic="T extends { title: string; value: string|undefined; }" lang="ts">
+<script setup generic="T extends { title: string; value: string|undefined; disabled?: boolean; disabledDescribedby?: string }" lang="ts">
 import { computed, getCurrentInstance } from 'vue';
 
 //Props 
