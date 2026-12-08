@@ -280,7 +280,11 @@ const hiddenDisabled = computed(() => isSelectValidity.value && 'true' !== props
 
 /** The beneficiaries filter is only displayed if beneficiaries are enabled */
 const beneficiariesEnabled = computed(() => {
-    return authStore.authOrganisation.attributes['beneficiaries.enabled'] === 'true';
+    const attributes = authStore.authOrganisation.attributes;
+    if (!attributes) {
+        return false;
+    }
+    return attributes['beneficiaries.enabled'] === 'true';
 });
 
 //Watch
