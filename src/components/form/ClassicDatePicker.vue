@@ -1,5 +1,10 @@
 <template>
-    <div ref="divContainer" tabindex="0">
+    <!-- eslint-disable-next-line vuejs-accessibility/no-static-element-interactions -- delegated from the input and calendar-->
+    <div
+        ref="divContainer"
+        @keydown.down="focusCalendar"
+        @keydown.esc.capture="focusInput"
+    >
         <label
             v-if="label && !range"
             class="form-label"
@@ -8,18 +13,19 @@
         >
             {{ label }}
         </label>
+        <!-- eslint-disable vuejs-accessibility/aria-props - aria-labels is a prop used by vue-date-picker -->
         <VueDatePicker
+            ref="picker"
+            :menu-id="menuId"
             :model-value="modelVal"
             :time-picker="isTimePicker"
             :time-config="timeConfig"
             :ui="templateClass ? { input: templateClass } : {}"
             :input-attrs="{ clearable: false, id: id ? 'dp-input-' + id : undefined }"
-            :text-input="true"
             :readonly="readonly"
             :teleport="useTeleport"
             :locale="getLocale(locale)"
             :formats="{ input: format }"
-            :auto-apply="true"
             :max-date="isMaxDate && !isTimePicker ? limit : undefined"
             :min-date="isMinDate && !isTimePicker ? limit : undefined"
             :range="undefined !== range"
@@ -28,12 +34,17 @@
             :aria-labels="ariaLabels"
             :max-time="maxTime"
             :month-picker="monthPicker"
+            :transitions="false"
+            text-input
+            auto-apply
+            @menu-mounted="onMenuMounted"
             @update:model-value="updateValue($event)"
         >
             <template v-if="isTimePicker" #input-icon>
                 <ClockOutlineIcon :size="16" class="ms-2" />
             </template>
         </VueDatePicker>
+        <!-- eslint-enable vuejs-accessibility/aria-props -->
     </div>
 </template>
 
@@ -41,7 +52,7 @@
 import ClockOutlineIcon from "vue-material-design-icons/ClockOutline.vue";
 import dayjs from "dayjs";
 import { VueDatePicker } from "@vuepic/vue-datepicker";
-import { computed, useTemplateRef } from "vue";
+import { computed, useId, useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 import { getLocale } from "@/i18n";
 
@@ -111,6 +122,9 @@ const divContainerRef = useTemplateRef('divContainer');
 
 //Composables
 const { locale } = useI18n();
+const menuId = useId();
+const pickerRef =useTemplateRef('picker');
+let focusOnMount = false;
 
 //Computed
 const ariaLabels = computed(() => {
@@ -172,32 +186,92 @@ const limit = computed(() => {
 
 
 //Methods
-function updateValue(date: Date) {
+function updateValue(date: Date | null) {
+    // The picker sends null when the field is emptied
+    if (!date) {
+        return;
+    }
+
+    // Ignore updates that don't change the date
+    if (props.date && formatDateTime(date) === formatDateTime(props.date)) {
+        return;
+    }
+
     if (!props.isInline) {
-        (divContainerRef?.value as HTMLElement)?.focus();
+        //(divContainerRef?.value as HTMLElement)?.focus();
     }
     emit("updateDate", date);
     emit("update:date", date);
 }
 
 function formatDate(value: Date): string {
-    const realMonth = value.getMonth() + 1;
-    return (
-        value.getDate() +
-        "/" +
-        (realMonth < 10 ? "0" : "") +
-        realMonth +
-        "/" +
-        value.getFullYear()
-    );
+    return dayjs(value).format('DD/MM/YY');
+}
+
+/**
+ * Display the date textually including the date. Mostly used to compare dates.
+ */
+function formatDateTime(value: Date): string {
+    return dayjs(value).format('DD/MM/YY HH:mm');
+}
+
+/**
+ * Trigger a focus on the calendar
+ */
+function focusCalendar(event: KeyboardEvent): void {
+    // Do not handle events from within the calendar
+    if ((event.target as HTMLElement).tagName !== "INPUT" || props.isInline) {
+        return;
+    }
+
+    event.preventDefault();
+
+    // Focus on menu
+    const menu = document.getElementById(menuId);
+    if (menu) {
+        focusDay();
+        return;
+    }
+
+    // Calendar renders asynchronously, force menu open
+    focusOnMount = true;
+    pickerRef.value?.openMenu();
+}
+
+/**
+ * Focus currently selected day (or today) when opening the calendar
+ */
+function focusDay(): void {
+    const menu = document.getElementById(menuId);
+    const day = menu?.querySelector<HTMLElement>('[role="gridcell"][aria-selected="true"]')
+        ?? menu?.querySelector('.dp--today')?.closest<HTMLElement>('[role="gridcell"]');
+    // The month & time pickers have no day: focus the calendar instead
+    (day ?? menu)?.focus();
+}
+
+function onMenuMounted(): void {
+    if (focusOnMount) {
+        focusDay();
+        focusOnMount = false;
+    }
+}
+
+function focusInput(): void {
+    divContainerRef.value?.querySelector('input')?.focus();
 }
 </script>
+
 <style lang="scss">
 @use "@vuepic/vue-datepicker/dist/main.css";
+@use "../../style/focus";
 
 /* stylelint-disable-next-line */
 .dp--theme-light {
   --dp-primary-color: var(--octopus-primary);
   --dp-time-font-size: 1rem;
+}
+
+.dp--menu:focus-visible {
+    @include focus.focus-ring;
 }
 </style>

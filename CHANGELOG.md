@@ -10,9 +10,11 @@
 ### Fixes
 
 - **[14899]** - Correction suppression de lives en cas d'API indisponible
+- **[15188]** - Correction problèmes champs date
 
 [14899]: https://trac.saooti.net/ticket/14899
 [15142]: https://trac.saooti.net/ticket/15142
+[15188]: https://trac.saooti.net/ticket/15188
 
 ## 42.4.1 (03/12/2026)
 

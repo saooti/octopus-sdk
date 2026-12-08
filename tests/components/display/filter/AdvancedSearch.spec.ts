@@ -246,3 +246,17 @@ describe('AdvancedSearch - hidden episodes checkbox', () => {
         wrapper.unmount();
     });
 });
+
+describe('AdvancedSearch - accessibility', () => {
+    it('exposes whether the filters are expanded', async () => {
+        const wrapper = await mount(AdvancedSearch);
+        const button = wrapper.find('button');
+        expect(button.attributes('aria-expanded')).toBe('false');
+
+        await button.trigger('click');
+        expect(button.attributes('aria-expanded')).toBe('true');
+
+        await button.trigger('click');
+        expect(button.attributes('aria-expanded')).toBe('false');
+    });
+});

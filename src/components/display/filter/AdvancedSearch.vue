@@ -3,6 +3,7 @@
         <!-- Button to open the advanced filters -->
         <button
             class="d-flex justify-content-center align-items-center mb-3 text-secondary btn-transparent"
+            :aria-expanded="showFilters"
             @click="clickShowFilters"
         >
             <div>{{ t("Advanced filters") }}</div>
