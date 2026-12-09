@@ -204,12 +204,17 @@ export const useAuthStore = defineStore("AuthStore", {
                 await this.fetchProfileAsynchrone();
             }
         },
+
+        async fetchProfileData(): Promise<KeycloakInfo> {
+            return classicApi.fetchData<KeycloakInfo>({
+                api: 20,
+                path:"userinfo",
+            });
+        },
+        
         async fetchProfile() {
             try {
-                const profileDataPromise = classicApi.fetchData<KeycloakInfo>({
-                    api: 20,
-                    path:"userinfo",
-                });
+                const profileDataPromise = this.fetchProfileData();
 
                 const availablesOrganisationsPromise = classicApi.fetchData<Array<Organisation>>({
                     api: 0,

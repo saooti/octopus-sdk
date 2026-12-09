@@ -8,6 +8,10 @@ import { FetchParam } from "@/stores/class/general/fetchParam";
 import { Media } from "@/stores/class/general/media";
 import { KeycloakRenewToken } from "@/stores/class/user/person";
 
+/** Number of the latest started token refresh, and of the latest one applied to the store */
+let lastRefreshTicket = 0;
+let lastAppliedRefreshTicket = 0;
+
 export default {
   async createAuthenticatedFetchHeader(
     forceRefresh = false,
@@ -29,13 +33,20 @@ export default {
   },
   async updateAccessToken(): Promise<string> {
     const authStore = useAuthStore();
+    // Refreshes are not deduplicated and can be answered out of order: only the
+    // most recently started one is applied, so a response to an older request
+    // (issued before an organisation change, for example) can't restore a stale token
+    const ticket = ++lastRefreshTicket;
     const data = await this.refreshToken();
     if (!data) {
       return "";
     }
-    authStore.authParam.expiration = data.expiration;
-    authStore.authParam.accessToken = data.accessToken;
-    authStore.authParam.refreshToken = data.refreshToken;
+    if (ticket > lastAppliedRefreshTicket) {
+      lastAppliedRefreshTicket = ticket;
+      authStore.authParam.expiration = data.expiration;
+      authStore.authParam.accessToken = data.accessToken;
+      authStore.authParam.refreshToken = data.refreshToken;
+    }
     return data.accessToken;
   },
   async refreshTokenLoop(): Promise<void> {

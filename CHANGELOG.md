@@ -15,10 +15,12 @@
   - Améliorations d'accessibilité
   - Mise à jour de `@vuepic/vue-datepicker` en 14.1.0 : le calendrier ne réagit
     plus aux clics après un changement d'heure
+- **[15191]** - Correction mineure de refresh de token dupliqué
 
 [14899]: https://trac.saooti.net/ticket/14899
 [15142]: https://trac.saooti.net/ticket/15142
 [15188]: https://trac.saooti.net/ticket/15188
+[15191]: https://trac.saooti.net/ticket/15191
 
 ## 42.4.1 (03/12/2026)
 
