@@ -11,6 +11,10 @@
 
 - **[14899]** - Correction suppression de lives en cas d'API indisponible
 - **[15188]** - Correction problèmes champs date
+  - Correctifs comportement
+  - Améliorations d'accessibilité
+  - Mise à jour de `@vuepic/vue-datepicker` en 14.1.0 : le calendrier ne réagit
+    plus aux clics après un changement d'heure
 
 [14899]: https://trac.saooti.net/ticket/14899
 [15142]: https://trac.saooti.net/ticket/15142
