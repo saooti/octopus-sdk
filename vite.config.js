@@ -8,7 +8,7 @@ const path = require('path');
 
 // Chunk filenames are content-hashed, and since emptyOutDir is false (to
 // preserve dist/index.d.ts between incremental builds), every rebuild leaves
-// the previous version of every chunk behind. Purge stale .mjs/.css output
+// the previous version of every chunk behind. Purge stale .mjs/.css/.map output
 // after each build/rebuild so dist doesn't grow unbounded during a long
 // build:watch session, and so an orphaned CSS bundle can't linger with
 // scopeIds that no longer match the current component chunks (this is what
@@ -24,7 +24,8 @@ function cleanStaleChunks() {
       const outDir = path.resolve(__dirname, 'dist');
       const freshFiles = new Set(Object.keys(bundle));
       for (const file of fs.readdirSync(outDir)) {
-        if ((file.endsWith('.mjs') || file.endsWith('.css')) && !freshFiles.has(file)) {
+        const isBuildOutput = ['.mjs', '.mjs.map', '.css', '.css.map'].some(ext => file.endsWith(ext));
+        if (isBuildOutput && !freshFiles.has(file)) {
           fs.unlinkSync(path.join(outDir, file));
         }
       }
