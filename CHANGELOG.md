@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## 42.4.2 (En cours)
+## 42.4.2 (14/12/2026)
 
 ### Features
 
