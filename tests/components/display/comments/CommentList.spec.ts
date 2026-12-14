@@ -4,7 +4,9 @@ vi.mock('vue-i18n', () => mockI18n());
 import CommentList from '@/components/display/comments/CommentList.vue';
 import { emptyComment } from '@/stores/class/general/comment';
 import { mount } from '@tests/utils';
+import { flushPromises } from '@vue/test-utils';
 import { describe, expect, it, vi } from 'vitest';
+import { reactive } from 'vue';
 
 const receiveEvent = vi.hoisted(() => vi.fn());
 
@@ -26,7 +28,7 @@ vi.mock('@/components/display/comments/item/CommentItem.vue', async () => {
             props: { comment: { type: Object, required: true } },
             setup(props, { expose }) {
                 expose({ receiveEvent: (event: unknown) => receiveEvent(props.comment.commentId, event) });
-                return () => h('div');
+                return () => h('div', { class: 'fake-comment-item' });
             }
         })
     };
@@ -41,5 +43,20 @@ describe('CommentList', () => {
 
         expect(receiveEvent).toHaveBeenCalledOnce();
         expect(receiveEvent).toHaveBeenCalledWith(2, event);
+    });
+
+    it('does not add a created comment again when it is answered', async () => {
+        const wrapper = await mount(CommentList, { stubs: ['ClassicPopover'] });
+
+        const event = reactive({
+            type: 'CREATE',
+            comment: { ...emptyComment(), commentId: 10, answerTo: undefined, responses: [] as number[] }
+        });
+        await wrapper.setProps({ eventToHandle: event });
+        // CommentItem adds the answer to the comment it received
+        event.comment.responses.push(11);
+        await flushPromises();
+
+        expect(wrapper.findAll('.fake-comment-item')).toHaveLength(3);
     });
 });

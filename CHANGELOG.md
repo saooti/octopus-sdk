@@ -2,6 +2,12 @@
 
 ## 42.4.3 (En cours)
 
+### Fixes
+
+- **[13963]** - Correction commentaire dupliqués en cas de réponse
+
+[13963]: https://trac.saooti.net/ticket/13963
+
 ## 42.4.2 (14/12/2026)
 
 ### Features

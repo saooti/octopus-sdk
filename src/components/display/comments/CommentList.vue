@@ -81,9 +81,8 @@ import {
 } from "@/stores/class/config/commentsConfig";
 import { ListClassicReturn } from "@/stores/class/general/listReturn";
 import { useI18n } from "vue-i18n";
-/* eslint-disable */
-const CommentItem: any = defineAsyncComponent(() => import('./item/CommentItem.vue'));
-/* eslint-enable */
+
+const CommentItem = defineAsyncComponent(() => import('./item/CommentItem.vue'));
 const ClassicPopover = defineAsyncComponent(
     () => import("../../misc/ClassicPopover.vue"),
 );
@@ -158,7 +157,7 @@ watch(()=>props.eventToHandle, async () => {
     if (undefined !== props.eventToHandle.comment.answerTo) {
         commentItemRefs.get(props.eventToHandle.comment.answerTo)?.receiveEvent(props.eventToHandle);
     }
-}, { deep: true });
+});
 
 onMounted(() => {
     fetchContent(true);

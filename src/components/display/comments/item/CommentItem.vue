@@ -35,6 +35,7 @@
                 <button
                     v-if="isFlatList && comment.answerTo"
                     class="btn btn-transparent d-flex align-items-center"
+                    :aria-expanded="showParentComment"
                     @click="showParentComment = !showParentComment"
                 >
                     {{ t("In response to") }}
@@ -44,8 +45,8 @@
             <CommentInput
                 v-if="isAnsweringComment && canPostComment"
                 class="ms-4"
-                :focus="focus"
-                :podcast="podcast"
+                :focus
+                :podcast
                 :in-answer-comment="comment"
                 @cancel-action="isAnsweringComment = false"
                 @new-comment="newComment"
@@ -56,6 +57,7 @@
             >
                 <button
                     class="d-flex align-items-center btn-transparent text-primary"
+                    :aria-expanded="showAnswers"
                     @click="showAnswers = !showAnswers"
                 >
                     <ChevronDownIcon :class="{ 'arrow-transform': showAnswers }" />
@@ -193,13 +195,15 @@ function answerComment(): void {
     isAnsweringComment.value = true;
     focus.value = !focus.value;
 }
+
 function newComment(comment: CommentPodcast): void {
     modifyAnswerNumber(comment.commentId);
     if (!eventActive.value) {
-        eventToHandle.value = { type: "CREATE", comment: comment };
+        eventToHandle.value = { type: "CREATE", comment };
     }
     isAnsweringComment.value = false;
 }
+
 function modifyAnswerNumber(commentId: number, isAdd = true) {
     const commentToEdit = props.comment;
     if (commentToEdit.responses) {
@@ -216,11 +220,13 @@ function modifyAnswerNumber(commentId: number, isAdd = true) {
     }
     emit("update:comment", commentToEdit);
 }
+
 function emitDeleteComment() {
     if (!eventActive.value) {
         emit("deleteComment");
     }
 }
+
 function receiveEvent(event: CommentMessage) {
     if ("CREATE" === event.type) {
         modifyAnswerNumber(event.comment.commentId);
@@ -229,9 +235,11 @@ function receiveEvent(event: CommentMessage) {
     }
     eventToHandle.value = event;
 }
+
 function updateForAnswerDeleted(commentId: number) {
     modifyAnswerNumber(commentId, false);
 }
+
 //Expose
 defineExpose({
     receiveEvent
@@ -240,22 +248,22 @@ defineExpose({
 
 <style scoped lang="scss">
 .comment-item {
-  border-radius: var(--octopus-border-radius);
+    border-radius: var(--octopus-border-radius);
 
-  &.my-own {
-    background-color: var(--octopus-comments-item-own-bg);
+    &.my-own {
+        background-color: var(--octopus-comments-item-own-bg);
 
-    &.response {
-        background-color: transparent;
+        &.response {
+            background-color: transparent;
+        }
     }
-  }
 
-  &:not(.my-own) {
-    background-color: var(--octopus-comments-item-other-bg);
+    &:not(.my-own) {
+        background-color: var(--octopus-comments-item-other-bg);
 
-    &.response {
-        background-color: transparent;
+        &.response {
+            background-color: transparent;
+        }
     }
-  }
 }
 </style>
