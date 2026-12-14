@@ -8,7 +8,12 @@
   - Correction commentaire dupliqué en cas de réponse
   - Correction changement de nom non pris en compte
 
+### Misc
+
+- **[14739]** - Suppression RssSection inaccessible
+
 [13963]: https://trac.saooti.net/ticket/13963
+[14739]: https://trac.saooti.net/ticket/14739
 
 ## 42.4.2 (14/12/2026)
 

@@ -2,50 +2,25 @@ import { mockI18n } from '@tests/mocks';
 vi.mock('vue-i18n', () => mockI18n());
 
 import ClipboardModal from '@/components/misc/modal/ClipboardModal.vue';
-import { emptyEmissionData } from '@/stores/class/general/emission';
-import { mount, setupAuthStore } from '@tests/utils';
+import ClassicCopyButton from '@/components/form/ClassicCopyButton.vue';
+import ClassicModal from '@/components/misc/modal/ClassicModal.vue';
+import { mount } from '@tests/utils';
 import { describe, expect, it, vi } from 'vitest';
 
-// Stands in for the real implementation that a consuming app (e.g.
-// frontoffice) registers globally via app.component("RssSection", ...).
-const FakeRssSection = {
-    props: ['emission'],
-    template: '<div class="fake-rss-section" :data-emission-id="emission?.emissionId" />',
-};
-
 describe('ClipboardModal', () => {
-    describe('RssSection resolution', () => {
-        it('renders the globally registered RssSection with the emission prop', async () => {
-            const emission = { ...emptyEmissionData(), emissionId: 42 };
-            const wrapper = await mount(ClipboardModal, {
-                props: { link: 'https://example.com/rss', emission },
-                globalComponents: { RssSection: FakeRssSection },
-                beforeMount: setupAuthStore()
-            });
+    it('displays the link and allows copying it', async () => {
+        const link = 'https://example.com/rss';
+        const wrapper = await mount(ClipboardModal, { props: { link } });
 
-            const rssSection = wrapper.find('.fake-rss-section');
-            expect(rssSection.exists()).toBe(true);
-            expect(rssSection.attributes('data-emission-id')).toBe('42');
-        });
+        expect(wrapper.find('#LINK').text()).toBe(link);
+        expect(wrapper.findComponent(ClassicCopyButton).props('dataToCopy')).toBe(link);
+    });
 
-        it('renders nothing where RssSection would be when no global component is registered', async () => {
-            const emission = { ...emptyEmissionData(), emissionId: 42 };
-            const wrapper = await mount(ClipboardModal, {
-                props: { link: 'https://example.com/rss', emission },
-                beforeMount: setupAuthStore()
-            });
+    it('emits close when the modal is closed', async () => {
+        const wrapper = await mount(ClipboardModal);
 
-            expect(wrapper.find('.fake-rss-section').exists()).toBe(false);
-        });
+        wrapper.findComponent(ClassicModal).vm.$emit('close');
 
-        it('does not render RssSection when there is no emission', async () => {
-            const wrapper = await mount(ClipboardModal, {
-                props: { link: 'https://example.com/rss' },
-                globalComponents: { RssSection: FakeRssSection },
-                beforeMount: setupAuthStore()
-            });
-
-            expect(wrapper.find('.fake-rss-section').exists()).toBe(false);
-        });
+        expect(wrapper.emitted('close')).toHaveLength(1);
     });
 });
