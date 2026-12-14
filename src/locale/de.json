@@ -475,5 +475,6 @@
   "Apple podcasts - Error - Undefined": "Es war nicht möglich, diesen Podcast als Video auf Apple Podcasts zu veröffentlichen (Status: {status})",
   "Apple podcasts - Info - HLS_NOT_READY": "Der Podcast ist noch nicht als Video auf Apple Podcasts verfügbar, er sollte in wenigen Minuten verfügbar sein",
   "PodcastImage - Description": "Beschreibung",
-  "Radio Planning - More to come": "Der Rest der Programmierung folgt..."
+  "Radio Planning - More to come": "Der Rest der Programmierung folgt...",
+  "CommentName - Edit your name": "Ändern Sie Ihren Namen"
 }

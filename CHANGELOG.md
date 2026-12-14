@@ -4,7 +4,9 @@
 
 ### Fixes
 
-- **[13963]** - Correction commentaire dupliqués en cas de réponse
+- **[13963]** - Corrections sur les commentaires
+  - Correction commentaire dupliqué en cas de réponse
+  - Correction changement de nom non pris en compte
 
 [13963]: https://trac.saooti.net/ticket/13963
 

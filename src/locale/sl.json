@@ -474,5 +474,6 @@
   "Apple podcasts - Error - Undefined": "Tega podcasta ni bilo mogoče objaviti kot video v Apple Podcasts (stanje: {status})",
   "Apple podcasts - Info - HLS_NOT_READY": "Podcast še ni na voljo v obliki videa na Apple Podcasts, na voljo bi moral biti čez nekaj minut",
   "PodcastImage - Description": "Opis",
-  "Radio Planning - More to come": "Preostanek programa sledi..."
+  "Radio Planning - More to come": "Preostanek programa sledi...",
+  "CommentName - Edit your name": "Spremenite svoje ime"
 }
