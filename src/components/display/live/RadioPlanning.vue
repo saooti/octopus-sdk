@@ -48,70 +48,75 @@
                     :error-text="error ? t(`Error`) : undefined"
                 />
                 <template v-if="!loading && !error">
-                    <div v-if="!planningLength[daySelected]" class="text-center">
-                        {{ t("No programming") }}
-                    </div>
-                    <div
-                        v-for="period in periodOfDay"
-                        v-else
-                        :key="period.id"
-                    >
-                        <template v-if="planning[daySelected][period.id].length">
-                            <component
-                                :is="periodHeading"
-                                :id="'planning-period-' + period.id"
-                                class="h3 fw-bold my-3 pb-2 border-bottom border-primary text-primary"
-                            >
-                                {{ period.title }}
-                            </component>
-                            <div
-                                v-for="planningItem in planning[daySelected][period.id]"
-                                :id="
-                                    'planning-occurrence-' +
-                                        planningItem.occurrenceId +
-                                        '' +
-                                        planningItem.liveId
-                                "
-                                :key="planningItem.occurrenceId + '' + planningItem.liveId"
-                                class="d-flex align-items-center mb-3"
-                            >
-                                <time :datetime="planningItem.startDate" class="program-item-date fw-bold flex-shrink-0">
-                                    {{ dateDisplay(planningItem.startDate) }}
-                                </time>
-                                <router-link
-                                    class="d-flex align-items-center flex-nowrap text-dark"
-                                    :to="{
-                                        name: 'podcast',
-                                        params: { podcastId: planningItem.podcastId },
-                                    }"
-                                    :title="t('Episode name page', { name: planningItem.title })"
+                    <template v-if="planningLength[daySelected]">
+                        <div
+                            v-for="period in periodOfDay"
+                            :key="period.id"
+                        >
+                            <template v-if="planning[daySelected][period.id].length">
+                                <component
+                                    :is="periodHeading"
+                                    :id="'planning-period-' + period.id"
+                                    class="h3 fw-bold my-3 pb-2 border-bottom border-primary text-primary"
                                 >
-                                    <img
-                                        :src="useProxyImageUrl(planningItem.podcastData.imageUrl, '150')"
-                                        width="150"
-                                        height="150"
-                                        class="m-2 program-item-img"
-                                        aria-hidden="true"
-                                        alt=""
-                                        loading="lazy"
-                                        :title="t('Episode name image', { name: planningItem.podcastData.title })"
+                                    {{ period.title }}
+                                </component>
+                                <div
+                                    v-for="planningItem in planning[daySelected][period.id]"
+                                    :id="
+                                        'planning-occurrence-' +
+                                            planningItem.occurrenceId +
+                                            '' +
+                                            planningItem.liveId
+                                    "
+                                    :key="planningItem.occurrenceId + '' + planningItem.liveId"
+                                    class="d-flex align-items-center mb-3"
+                                >
+                                    <time :datetime="planningItem.startDate" class="program-item-date fw-bold flex-shrink-0">
+                                        {{ dateDisplay(planningItem.startDate) }}
+                                    </time>
+                                    <router-link
+                                        class="d-flex align-items-center flex-nowrap text-dark"
+                                        :to="{
+                                            name: 'podcast',
+                                            params: { podcastId: planningItem.podcastId },
+                                        }"
+                                        :title="t('Episode name page', { name: planningItem.title })"
                                     >
-                                    <div class="d-flex flex-column">
-                                        <div class="d-flex align-items-center mb-2">
-                                            <div
-                                                v-if="planningItem.liveId"
-                                                class="bg-complementary text-white p-1 me-1"
-                                            >
-                                                {{ t("Live") }}
-                                            </div>
-                                            <div class="flex-grow-1 fw-bold">
-                                                {{ planningItem.podcastData.title }}
+                                        <img
+                                            :src="useProxyImageUrl(planningItem.podcastData.imageUrl, '150')"
+                                            width="150"
+                                            height="150"
+                                            class="m-2 program-item-img"
+                                            aria-hidden="true"
+                                            alt=""
+                                            loading="lazy"
+                                            :title="t('Episode name image', { name: planningItem.podcastData.title })"
+                                        >
+                                        <div class="d-flex flex-column">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <div
+                                                    v-if="planningItem.liveId"
+                                                    class="bg-complementary text-white p-1 me-1"
+                                                >
+                                                    {{ t("Live") }}
+                                                </div>
+                                                <div class="flex-grow-1 fw-bold">
+                                                    {{ planningItem.podcastData.title }}
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
-                                </router-link>
-                            </div>
-                        </template>
+                                    </router-link>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                    <div v-else-if="!showMoreOccurrencesIndicator" class="text-center">
+                        {{ t("No programming") }}
+                    </div>
+
+                    <div v-if="showMoreOccurrencesIndicator" class="more-indicator">
+                        {{ t('Radio Planning - More to come') }}
                     </div>
                 </template>
             </OctopusTabsPanel>
@@ -134,6 +139,7 @@ import { useI18n } from "vue-i18n";
 import OctopusTabsList from "@/components/nav/OctopusTabsList.vue";
 import OctopusTabsPanel from "@/components/nav/OctopusTabsPanel.vue";
 import { TabItem, useOctopusTabs } from "@/components/composable/nav/useOctopusTabs";
+import { radioApi } from "@/api";
 
 interface Day extends TabItem {
     dayOfWeek: string;
@@ -164,6 +170,7 @@ const daySelected = ref(dayjs().valueOf());
 const arrayDays: Ref<Array<Day>> = ref([]);
 const loading = ref(true);
 const error = ref(false);
+const hasMoreOccurrences = ref(false);
 
 
 //Composables
@@ -188,6 +195,30 @@ const periodOfDay = computed(() => {
         id: "evening",
         title: t("Evening")
     }];
+});
+
+const showMoreOccurrencesIndicator = computed((): boolean => {
+    if (!hasMoreOccurrences.value) {
+        return false;
+    }
+
+    const day = dayjs(daySelected.value);
+    let lastDayIdx = arrayDays.value.length - 1;
+    while (lastDayIdx >= 0) {
+        const currentDay = arrayDays.value[lastDayIdx];
+        if (planningLength.value[currentDay.id as number] > 0) {
+            break;
+        }
+        lastDayIdx--;
+    }
+
+    // No day has content, all of it is still to come
+    if (lastDayIdx < 0) {
+        return true;
+    }
+
+    const lastDay = dayjs(arrayDays.value[lastDayIdx].id);
+    return !lastDay.isAfter(day);
 });
 
 createArrayDays();
@@ -271,11 +302,7 @@ async function fetchOccurrencesAndLives(): Promise<Array<PlanningOccurrence|Plan
         to,
     };
 
-    const occurrencesPromise = classicApi.fetchData<Array<PlanningOccurrence>>({
-        api: 14,
-        path: "planning/occurrence/list",
-        parameters: params
-    });
+    const occurrencesPromise = radioApi.getPlanning(props.radio!.id, start, end);
 
     const livesPromise = classicApi.fetchData<Array<PlanningOccurrence>>({
         api: 14,
@@ -283,10 +310,13 @@ async function fetchOccurrencesAndLives(): Promise<Array<PlanningOccurrence|Plan
         parameters: params
     });
 
-    const [occurrences, lives] = await Promise.all([
+    const [occurrenceData, lives] = await Promise.all([
         occurrencesPromise,
         livesPromise
     ]);
+
+    const occurrences = occurrenceData.occurrences;
+    hasMoreOccurrences.value = occurrenceData.hasMore === true;
 
     if (!lives.length) {
         return occurrences;
@@ -385,5 +415,14 @@ function dateDisplay(date: Date): string {
         height: 80px;
         margin: 0.5rem 0.5rem 0 0 !important;
     }
+}
+
+.more-indicator {
+    font-weight: 600;
+    background: var(--octopus-primary-really-transparent);
+    color: var(--octopus-color-text);
+    margin: 2rem 2rem 0;
+    padding: 0.5rem 1rem;
+    text-align: center;
 }
 </style>

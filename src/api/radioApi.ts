@@ -1,6 +1,8 @@
 import { Ambiance, Canal } from "../stores/class/radio/canal";
 import classicApi from "./classicApi";
 import { ModuleApi } from "./apiConnection";
+import { Dayjs } from "dayjs";
+import { PlanningOccurrence } from "@/stores/class/radio/recurrence";
 
 /**
  * Retrieve a radio canal by its id
@@ -38,11 +40,30 @@ async function setDefaultAmbiance(canalId: number, ambiance: Ambiance): Promise<
         path: `ambiance/canal/${canalId}/default`,
         dataToSend: ambiance
     });
-    
+}
+
+interface RadioPlanning {
+    /** The occurences of the radio for the given period */
+    occurrences: Array<PlanningOccurrence>;
+    /** Indicate that more occurences exist but exceed the limit */
+    hasMore?: boolean;
+}
+
+async function getPlanning(canalId: number, from: Dayjs, to: Dayjs): Promise<RadioPlanning> {
+    return classicApi.fetchData<RadioPlanning>({
+        api: ModuleApi.RADIO,
+        path: "planning/occurrence",
+        parameters: {
+            canalId,
+            from: from.toISOString(),
+            to: to.toISOString(),
+        }
+    });
 }
 
 export const radioApi = {
     get,
     getAll,
-    setDefaultAmbiance
+    setDefaultAmbiance,
+    getPlanning
 };

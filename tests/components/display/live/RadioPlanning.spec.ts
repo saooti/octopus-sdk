@@ -8,21 +8,27 @@ vi.mock('@/api/classicApi', () => ({
 import RadioPlanning from '@/components/display/live/RadioPlanning.vue';
 import classicApi from '@/api/classicApi';
 import { mount as testMount } from '@tests/utils';
-import dayjs from 'dayjs';
+import dayjs, { Dayjs } from 'dayjs';
 import { flushPromises } from '@vue/test-utils';
 import { describe, expect, it, vi } from 'vitest';
 
-/** An occurrence this morning, so that the "Morning" heading is rendered */
-const occurrence = {
+/** An occurrence on the morning of the given day */
+const occurrenceOn = (day: Dayjs) => ({
     occurrenceId: 1,
     podcastId: 2,
-    startDate: dayjs().hour(9).minute(0).toISOString(),
-    endDate: dayjs().hour(10).minute(0).toISOString(),
+    startDate: day.hour(9).minute(0).toISOString(),
+    endDate: day.hour(10).minute(0).toISOString(),
     podcastData: { title: 'My podcast', imageUrl: '' }
-};
+});
 
-const mount = async (props: Record<string, unknown> = {}) => {
-    vi.mocked(classicApi.fetchData).mockImplementation(({ path }) => Promise.resolve(path === 'live/list' ? [] : [occurrence]));
+/** Today's occurrence, so that the "Morning" heading is rendered */
+const todayPlanning = { occurrences: [occurrenceOn(dayjs())] };
+
+const mount = async (
+    props: Record<string, unknown> = {},
+    planning: { occurrences: Array<unknown>; hasMore?: boolean } = todayPlanning
+) => {
+    vi.mocked(classicApi.fetchData).mockImplementation(({ path }) => Promise.resolve(path === 'live/list' ? [] : planning));
     const wrapper = await testMount(RadioPlanning, {
         props: { radio: { id: 1 }, ...props },
         stubs: { RouterLink: { template: '<a><slot /></a>' } }
@@ -30,6 +36,16 @@ const mount = async (props: Record<string, unknown> = {}) => {
     await flushPromises();
     return wrapper;
 };
+
+/** Select a day of the displayed period, 0 being the first day of this week */
+const selectDay = (wrapper: Awaited<ReturnType<typeof mount>>, index: number) =>
+    wrapper.findAll('[role="tab"]')[index].trigger('click');
+
+/** The only day with content is the 4th one of the displayed period */
+const partialPlanning = (hasMore?: boolean) => ({
+    occurrences: [occurrenceOn(dayjs().startOf('week').add(3, 'day'))],
+    hasMore
+});
 
 describe('RadioPlanning', () => {
     describe('accessibility', () => {
@@ -47,6 +63,52 @@ describe('RadioPlanning', () => {
             const period = wrapper.find('#planning-period-morning');
             expect(period.element.tagName).toBe('H2');
             expect(period.classes()).toContain('h3');
+        });
+    });
+
+    describe('truncation indicator', () => {
+        const indicator = '[role="tabpanel"] .more-indicator';
+
+        it.each([false, undefined])('is never shown when hasMore is %s', async hasMore => {
+            const wrapper = await mount({}, partialPlanning(hasMore));
+
+            await selectDay(wrapper, 3);
+            expect(wrapper.find(indicator).exists()).toBe(false);
+
+            await selectDay(wrapper, 4);
+            expect(wrapper.find(indicator).exists()).toBe(false);
+            expect(wrapper.find('[role="tabpanel"]').text()).toContain('No programming');
+        });
+
+        it('is not shown before the last day with content', async () => {
+            const wrapper = await mount({}, partialPlanning(true));
+            await selectDay(wrapper, 2);
+
+            expect(wrapper.find(indicator).exists()).toBe(false);
+            expect(wrapper.find('[role="tabpanel"]').text()).toContain('No programming');
+        });
+
+        it('is shown below the content of the last day with content', async () => {
+            const wrapper = await mount({}, partialPlanning(true));
+            await selectDay(wrapper, 3);
+
+            expect(wrapper.find(indicator).text()).toBe('Radio Planning - More to come');
+            expect(wrapper.find('#planning-period-morning').exists()).toBe(true);
+        });
+
+        it('replaces the "No programming" message after the last day with content', async () => {
+            const wrapper = await mount({}, partialPlanning(true));
+            await selectDay(wrapper, 4);
+
+            expect(wrapper.find(indicator).exists()).toBe(true);
+            expect(wrapper.find('[role="tabpanel"]').text()).not.toContain('No programming');
+        });
+
+        it('replaces the "No programming" message when no day has content but there is more', async () => {
+            const wrapper = await mount({}, { occurrences: [], hasMore: true });
+
+            expect(wrapper.find(indicator).exists()).toBe(true);
+            expect(wrapper.find('[role="tabpanel"]').text()).not.toContain('No programming');
         });
     });
 });

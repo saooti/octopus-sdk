@@ -474,5 +474,6 @@
   "Search - Show hidden - Help message": "This option can only be modified when 'Episodes to validate' is 'do not display episodes to validate'",
   "Apple podcasts - Error - Undefined": "It was not possible to publish this podcast as video on Apple Podcasts (status: {status})",
   "Apple podcasts - Info - HLS_NOT_READY": "The podcast is not yet available in video on Apple Podcasts, it should be available in a few minutes",
-  "PodcastImage - Description": "Description"
+  "PodcastImage - Description": "Description",
+  "Radio Planning - More to come": "Rest of the programming to come..."
 }

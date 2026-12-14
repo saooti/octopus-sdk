@@ -475,5 +475,6 @@
     "Search - Show hidden - Help message": "Questa opzione può essere modificata solo quando 'Episodi da convalidare' è 'non visualizzare gli episodi da convalidare'",
     "Apple podcasts - Error - Undefined": "Non è stato possibile pubblicare questo podcast come video su Apple Podcasts (stato: {status})",
     "Apple podcasts - Info - HLS_NOT_READY": "Il podcast non è ancora disponibile in video su Apple Podcasts, dovrebbe essere disponibile tra pochi minuti",
-    "PodcastImage - Description": "Descrizione"
+    "PodcastImage - Description": "Descrizione",
+    "Radio Planning - More to come": "Il resto della programmazione in arrivo..."
 }

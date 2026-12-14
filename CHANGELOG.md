@@ -18,8 +18,13 @@
 - **[15191]** - Correction mineure de refresh de token dupliqué
 - Corrige une race condition sur la navigation
 
+### Misc
+
+- **[15184]** - Affichage indicateur de troncature du planning radio
+
 [14899]: https://trac.saooti.net/ticket/14899
 [15142]: https://trac.saooti.net/ticket/15142
+[15184]: https://trac.saooti.net/ticket/15184
 [15188]: https://trac.saooti.net/ticket/15188
 [15191]: https://trac.saooti.net/ticket/15191
 
