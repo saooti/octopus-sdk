@@ -17,6 +17,7 @@ import { h, markRaw, ref, type Component } from "vue";
 import { aggregatorsApi } from "../../../api/aggregatorsApi";
 import { useNotificationStore } from "../../../stores/NotificationStore";
 import ClassicAvatar from "../../misc/ClassicAvatar.vue";
+import { useCacheStore } from "@/stores/CacheStore";
 
 export enum SharePlatformName {
     APPLE = "applePodcast",
@@ -130,13 +131,23 @@ export const useSharePlatforms = () => {
     const platforms = ref<Array<SharePlatform>>([]);
 
     const { addNotification } = useNotificationStore();
+    const { getData, invalidate } = useCacheStore();
 
-    async function initPlatforms(organisationId: string): Promise<void> {
+    function getCacheKey(organisationId: string): string {
+        return `share-platforms-${organisationId}`;
+    }
+
+    async function initPlatforms(organisationId: string, forceRefresh?: boolean): Promise<void> {
         // (Re)initialize the platforms
         platforms.value = [...PREDEFINED_PLATFORMS];
 
         try {
-            const customPlatforms = await aggregatorsApi.getAllNoAuth(organisationId);
+            const key = getCacheKey(organisationId);
+            if (forceRefresh === true) {
+                invalidate(key);
+            }
+
+            const customPlatforms = await getData(key, () => aggregatorsApi.getAllNoAuth(organisationId));
             customPlatforms.forEach(platform => {
                 platforms.value.push({
                     name: platform.name,

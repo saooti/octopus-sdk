@@ -10,9 +10,11 @@
 
 ### Misc
 
+- **[14520]** - Ajout cache pour useSharePlatforms
 - **[14739]** - Suppression RssSection inaccessible
 
 [13963]: https://trac.saooti.net/ticket/13963
+[14520]: https://trac.saooti.net/ticket/14520
 [14739]: https://trac.saooti.net/ticket/14739
 
 ## 42.4.2 (14/12/2026)
